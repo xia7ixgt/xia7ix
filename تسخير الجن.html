@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="sepia">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة السباسب الكبرى —xia7ixs</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Amiri (Classical Arabic) & Tajawal (UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Theme Variables */
+    :root, [data-theme="sepia"] {
+      --bg-body: #f4efe4;
+      --bg-surface: #fbf7ef;
+      --bg-header: rgba(244, 239, 228, 0.92);
+      --text-primary: #2b2118;
+      --text-secondary: #6b5847;
+      --border-color: #d9cbb6;
+      --accent-gold: #a67c37;
+      --accent-gold-soft: rgba(166, 124, 55, 0.12);
+      --quran-color: #1e4d3b;
+      --quran-bg: rgba(30, 77, 59, 0.06);
+      --ref-color: #7c5c2e;
+      --highlight-bg: #fde047;
+      --highlight-text: #1c1917;
+      --shadow-card: 0 12px 35px -10px rgba(62, 42, 22, 0.14);
+    }
+
+    [data-theme="light"] {
+      --bg-body: #f5f5f4;
+      --bg-surface: #ffffff;
+      --bg-header: rgba(255, 255, 255, 0.92);
+      --text-primary: #1c1917;
+      --text-secondary: #57534e;
+      --border-color: #e7e5e4;
+      --accent-gold: #9a6b24;
+      --accent-gold-soft: rgba(154, 107, 36, 0.1);
+      --quran-color: #065f46;
+      --quran-bg: rgba(6, 95, 70, 0.05);
+      --ref-color: #6b7280;
+      --highlight-bg: #fef08a;
+      --highlight-text: #1c1917;
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.08);
+    }
+
+    [data-theme="dark"] {
+      --bg-body: #141210;
+      --bg-surface: #1e1b18;
+      --bg-header: rgba(20, 18, 16, 0.92);
+      --text-primary: #ebe3d5;
+      --text-secondary: #a89984;
+      --border-color: #362f28;
+      --accent-gold: #d4af37;
+      --accent-gold-soft: rgba(212, 175, 55, 0.14);
+      --quran-color: #6ee7b7;
+      --quran-bg: rgba(110, 231, 183, 0.07);
+      --ref-color: #d4af37;
+      --highlight-bg: #d4af37;
+      --highlight-text: #141210;
+      --shadow-card: 0 14px 40px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      font-family: 'Tajawal', sans-serif;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      overflow-x: hidden;
+    }
+
+    .font-amiri {
+      font-family: 'Amiri', serif;
+    }
+
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .sticky-header {
+      background-color: var(--bg-header);
+      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* Reading Progress Bar */
+    #progress-bar {
+      background: linear-gradient(90deg, var(--accent-gold), #e6c675, var(--accent-gold));
+      transition: width 0.15s ease-out;
+    }
+
+    /* Quranic Verses Styling */
+    .quran-verse {
+      font-family: 'Amiri', serif;
+      color: var(--quran-color);
+      background-color: var(--quran-bg);
+      padding: 0.08em 0.3em;
+      border-radius: 0.375rem;
+      font-weight: 700;
+    }
+
+    .verse-ref {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.72em;
+      color: var(--ref-color);
+      font-weight: 500;
+      margin: 0 0.15em;
+      vertical-align: middle;
+    }
+
+    /* Search Highlight */
+    mark.search-hit {
+      background-color: var(--highlight-bg);
+      color: var(--highlight-text);
+      padding: 0 0.15em;
+      border-radius: 0.2rem;
+    }
+
+    mark.search-hit.active-hit {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 1px;
+    }
+
+    /* Ornamental Divider */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      color: var(--accent-gold);
+      opacity: 0.85;
+    }
+
+    .ornament-line {
+      height: 1px;
+      flex: 1;
+      max-width: 140px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+    }
+
+    /* Page Pills */
+    .pill-btn {
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--text-primary);
+    }
+
+    .pill-btn.active {
+      background-color: var(--accent-gold);
+      border-color: var(--accent-gold);
+      color: #fff;
+    }
+
+    [data-theme="dark"] .pill-btn.active {
+      color: #141210;
+    }
+
+    /* Subtle Manuscript Border Frame */
+    .manuscript-frame {
+      position: relative;
+      border: 1px solid var(--border-color);
+    }
+
+    .manuscript-frame::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px solid var(--accent-gold);
+      opacity: 0.22;
+      border-radius: 0.75rem;
+      pointer-events: none;
+    }
+
+    /* Sidebar transition */
+    #toc-sidebar {
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-gold);
+    }
+
+    /* Smooth Toast */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Dynamic Reading Text Container */
+    .reading-content {
+      font-size: var(--reading-size, 24px);
+      line-height: var(--reading-lh, 2.05);
+      text-align: justify;
+    }
+
+    @media (max-width: 640px) {
+      .reading-content {
+        text-align: right;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Golden Reading Progress Bar -->
+  <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-transparent pointer-events-none">
+    <div id="progress-bar" class="h-full w-0"></div>
+  </div>
+
+  <!-- Sticky Top Navigation Bar -->
+  <header class="sticky-header sticky top-0 z-40 px-3 sm:px-6 py-2.5">
+    <div class="max-w-5xl mx-auto flex flex-col gap-2.5">
+      <!-- Top Row: Title + Primary Controls -->
+      <div class="flex items-center justify-between gap-2 flex-wrap">
+        <div class="flex items-center gap-2.5">
+          <!-- TOC Sidebar Toggle -->
+          <button id="toc-toggle-btn" title="فهرس الأقسام" aria-label="فهرس الأقسام"
+            class="p-2 rounded-xl border border-[var(--border-color)] hover:border-[var(--accent-gold)] transition-colors flex items-center gap-1.5 text-sm font-medium">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h12M4 18h8" />
+            </svg>
+            <span class="hidden sm:inline">الفهرس</span>
+          </button>
+
+          <div>
+            <h1 class="text-sm sm:text-base font-bold leading-tight text-[var(--text-primary)]">
+              دعوة السباسب الكبرى —xia7ixs
+            </h1>
+            <p class="text-[11px] sm:text-xs text-[var(--text-secondary)]">
+              باب العزائم والأقسام &bull; الصفحات ٧٥–٨١
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Controls: View Mode, Font Size, Theme, Copy All -->
+        <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+          <!-- Reading View Mode Toggle -->
+          <div class="flex rounded-xl border border-[var(--border-color)] p-0.5 text-xs font-medium">
+            <button id="mode-scroll-btn" class="px-2.5 py-1 rounded-lg transition-all active" title="قراءة متصلة">
+              متصل
+            </button>
+            <button id="mode-page-btn" class="px-2.5 py-1 rounded-lg transition-all" title="صفحة بصفحة">
+              صفحات
+            </button>
+          </div>
+
+          <!-- Font Size Controls -->
+          <div class="flex items-center rounded-xl border border-[var(--border-color)] overflow-hidden text-xs font-bold">
+            <button id="font-dec-btn" class="px-2.5 py-1.5 hover:bg-[var(--accent-gold-soft)] transition-colors" title="تصغير الخط" aria-label="تصغير الخط">A-</button>
+            <span id="font-size-label" class="px-1.5 text-[11px] text-[var(--text-secondary)] select-none">24</span>
+            <button id="font-inc-btn" class="px-2.5 py-1.5 hover:bg-[var(--accent-gold-soft)] transition-colors" title="تكبير الخط" aria-label="تكبير الخط">A+</button>
+          </div>
+
+          <!-- Theme Switcher (Sepia / Light / Dark) -->
+          <div class="flex items-center rounded-xl border border-[var(--border-color)] p-0.5 gap-0.5" role="group" aria-label="تغيير المظهر">
+            <button data-set-theme="sepia" title="مخطوط (بني فاتح)" class="theme-btn w-7 h-7 rounded-lg flex items-center justify-center transition-all text-xs font-bold" style="background:#f4efe4;color:#2b2118;border:1px solid #d9cbb6;">
+              م
+            </button>
+            <button data-set-theme="light" title="فاتح (أبيض)" class="theme-btn w-7 h-7 rounded-lg flex items-center justify-center transition-all text-xs font-bold" style="background:#ffffff;color:#1c1917;border:1px solid #e7e5e4;">
+              ن
+            </button>
+            <button data-set-theme="dark" title="ليلي (داكن)" class="theme-btn w-7 h-7 rounded-lg flex items-center justify-center transition-all text-xs font-bold" style="background:#141210;color:#d4af37;border:1px solid #362f28;">
+              ل
+            </button>
+          </div>
+
+          <!-- Copy Full Text -->
+          <button id="copy-all-btn" title="نسخ النص بالكامل" class="p-2 rounded-xl border border-[var(--border-color)] hover:border-[var(--accent-gold)] transition-colors flex items-center gap-1 text-xs font-medium">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span class="hidden md:inline">نسخ الكل</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Page Jump Pills + Search Bar -->
+      <div class="flex items-center justify-between gap-2 flex-wrap pt-1 border-t border-[var(--border-color)] border-opacity-50">
+        <!-- Page Jump Pills -->
+        <div id="page-pills" class="flex items-center gap-1 overflow-x-auto pb-0.5 max-w-full">
+          <span class="text-[11px] text-[var(--text-secondary)] ml-1 shrink-0">صفحة:</span>
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Live Search Bar -->
+        <div class="flex items-center gap-1.5 flex-1 sm:flex-initial justify-end min-w-[180px]">
+          <div class="relative flex-1 sm:w-56">
+            <input id="search-input" type="search" placeholder="ابحث في النص..."
+              class="w-full pr-8 pl-3 py-1 text-xs rounded-xl bg-transparent border border-[var(--border-color)] focus:outline-none focus:border-[var(--accent-gold)] transition-colors placeholder:text-[var(--text-secondary)]" />
+            <svg class="w-3.5 h-3.5 absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--text-secondary)] pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </div>
+          <div id="search-nav" class="hidden items-center gap-1 text-[11px] shrink-0">
+            <span id="search-count" class="text-[var(--text-secondary)] font-medium min-w-[34px] text-center">0/0</span>
+            <button id="search-prev" class="p-1 rounded-lg border border-[var(--border-color)] hover:border-[var(--accent-gold)]" title="السابق">▲</button>
+            <button id="search-next" class="p-1 rounded-lg border border-[var(--border-color)] hover:border-[var(--accent-gold)]" title="التالي">▼</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-out Table of Contents Sidebar -->
+  <div id="toc-overlay" class="fixed inset-0 bg-black/40 z-40 hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="toc-sidebar" class="fixed top-0 right-0 h-full w-72 max-w-[85vw] z-50 surface-card p-5 flex flex-col gap-4 translate-x-full">
+    <div class="flex items-center justify-between border-b border-[var(--border-color)] pb-3">
+      <h2 class="font-bold text-base flex items-center gap-2">
+        <span class="text-[var(--accent-gold)]">✦</span>
+        فهرس الأقسام
+      </h2>
+      <button id="toc-close-btn" class="p-1.5 rounded-lg hover:bg-[var(--accent-gold-soft)] transition-colors" aria-label="إغلاق الفهرس">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <nav id="toc-links" class="flex flex-col gap-1.5 overflow-y-auto flex-1">
+      <!-- Populated by JS -->
+    </nav>
+
+    <!-- Line Height Control inside Sidebar for Extra Comfort -->
+    <div class="border-t border-[var(--border-color)] pt-3.5">
+      <div class="flex items-center justify-between text-xs text-[var(--text-secondary)] mb-2">
+        <span>تباعد الأسطر</span>
+        <span id="lh-label">2.05</span>
+      </div>
+      <input id="lh-slider" type="range" min="1.6" max="2.6" step="0.1" value="2.05"
+        class="w-full accent-[var(--accent-gold)] cursor-pointer" />
+    </div>
+  </aside>
+
+  <!-- Main Reader Area -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-3 sm:px-6 py-6 sm:py-10">
+
+    <!-- Ornamental Book Title Header -->
+    <section id="sec-intro" class="surface-card manuscript-frame rounded-2xl p-6 sm:p-10 mb-8 text-center">
+      <!-- Top Islamic Geometric Ornament -->
+      <div class="ornament-divider mb-5">
+        <div class="ornament-line"></div>
+        <svg class="w-10 h-6" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M2 16 C12 4, 22 4, 32 16 C42 28, 52 28, 62 16" />
+          <path d="M2 16 C12 28, 22 28, 32 16 C42 4, 52 4, 62 16" />
+          <circle cx="32" cy="16" r="3" fill="currentColor" />
+        </svg>
+        <div class="ornament-line"></div>
+      </div>
+
+      <p class="text-xs sm:text-sm text-[var(--accent-gold)] font-medium tracking-wide mb-2">
+        باب العزائم والأقسام
+      </p>
+      <h2 class="font-amiri text-3xl sm:text-5xl font-bold mb-5 text-[var(--text-primary)]">
+        دعوة السباسب الكبرى
+      </h2>
+      <p class="font-amiri text-lg sm:text-2xl leading-relaxed text-[var(--text-secondary)] max-w-2xl mx-auto">
+        وهي دعوة عظيمة يخضع لها جميع الملوك والأرواح العلوية والسفلية وكل عفريت ومارد وشيطان وجني فاعرف قدرها تصنع بها العجائب وهي هذه:
+      </p>
+
+      <!-- Bottom Divider -->
+      <div class="ornament-divider mt-6">
+        <div class="ornament-line"></div>
+        <span class="text-sm">❖</span>
+        <div class="ornament-line"></div>
+      </div>
+    </section>
+
+    <!-- Reader Pages Container -->
+    <div id="reader-container" class="flex flex-col gap-8">
+      <!-- Pages injected dynamically by JS -->
+    </div>
+
+    <!-- Page-by-Page Navigation Bar (Visible only in Page Mode) -->
+    <div id="pager-controls" class="hidden mt-8 items-center justify-between gap-3">
+      <button id="prev-page-btn"
+        class="flex items-center gap-2 px-5 py-3 rounded-xl surface-card font-medium text-sm hover:border-[var(--accent-gold)] transition-all disabled:opacity-40 disabled:pointer-events-none">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+        </svg>
+        الصفحة السابقة
+      </button>
+
+      <div id="pager-indicator" class="text-sm font-medium text-[var(--text-secondary)]">
+        صفحة ٧٥ من ٨١
+      </div>
+
+      <button id="next-page-btn"
+        class="flex items-center gap-2 px-5 py-3 rounded-xl surface-card font-medium text-sm hover:border-[var(--accent-gold)] transition-all disabled:opacity-40 disabled:pointer-events-none">
+        الصفحة التالية
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Footer Ornament -->
+    <footer class="mt-12 mb-4 text-center text-xs text-[var(--text-secondary)]">
+      <div class="ornament-divider mb-3">
+        <div class="ornament-line"></div>
+        <svg class="w-8 h-5" viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M2 16 C12 4, 22 4, 32 16 C42 28, 52 28, 62 16" />
+          <path d="M2 16 C12 28, 22 28, 32 16 C42 4, 52 4, 62 16" />
+          <circle cx="32" cy="16" r="2.5" fill="currentColor" />
+        </svg>
+        <div class="ornament-line"></div>
+      </div>
+      <p>تمت وكملت الدعوة المباركة &bull; باب العزائم والأقسام (الصفحات ٧٥–٨١)</p>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full text-sm font-medium shadow-lg pointer-events-none opacity-0 translate-y-3"
+    style="background: var(--text-primary); color: var(--bg-surface);">
+    تم النسخ بنجاح
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. Source Text Data (Pages 75–81)
+    // =========================================================================
+    const PAGES_DATA = [
+      {
+        num: 75,
+        arNum: '٧٥',
+        sectionId: 'sec-start',
+        sectionTitle: 'بداية الدعوة',
+        text: `بسم الله الرحمن الرحيم بسم الله الذي احتجب عن الأبصار فلا يرى، رب السماوات السبع والأراضين السبع وما فيهن من الورى، سبحانه وتعالى الذي عجز كل شيء عن كيفيته وكل واصف عن وصف صفاته لا يبلغ وصف صفاته الواصفون، ﴿ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾ [البقرة: ٢٥٥] المنفرد بالملك والملكوت المعتز بالجبروت في جبروته، الحي القيوم الدائم الباقي الذي لا يموت، الذي جلّ في مقامه وتجلى في مقامه وتقدّس في أسمائه، باسط الأرض على الهواء بلا أركان ورافع السماء بلا عمدان وقاهر العباد بلا أعوان رب الظلمات والنور والظل والحرور والبحر المسجور المنكشف على جميع الأمور، الكبير العزيز العظيم في سلطانه الدائم في ملكه وبقائه وملكوته، الشديد في بطشه القوي في أخذه العادل في حكمه الصمد السرمدي بسرمديته في أبديته الوحدانية المحيط بكل شيء علماً، الذي سبح كل شيء لعظمته، وطار كل روح من مخافته، وسكن كل شيء لسطوته وسلطانه`
+      },
+      {
+        num: 76,
+        arNum: '٧٦',
+        sectionId: 'sec-heads',
+        sectionTitle: 'الرؤوس الأربعة والأقسام',
+        text: `وذل كل عزيز لهيبته وجبروته وتواضع كل شيء لجلاله وكبريائه الذي أضاء كل شيء بنوره، لا إله إلا هو الملك المعبود مخرج الأشياء من العدم إلى الوجود فسبحان الله ذي الجلال والإكرام والحمد لله الموصوف بالكمال والجلال والجمال والبرهان والإحسان، اللهم إني أسألك بكل اسم هو لك سميت به نفسك أو أنزلته في كتابك أو علمته لأحد من خلقك أو استأثرت به في علم الغيب عندك، أن تسخر لي الرؤوس الأربعة مازر وقسورة وطيكل وكمطم يقضوا حاجتي، قضاءً يكون لك فيه رضاء ويكون لي فيه صلاح، ويكون لي فيه خير الدنيا والآخرة متمماً بجميل الخاتمة، أجيبوا وعجلوا واستعجلوا فإني أستغفر الله العظيم وأستعين عليكم بالله المحيط المجيد، والحمد لله الحميد، توكلت على الله واستعنت عليكم بالله ولا حول ولا قوة إلا بالله العلي العظيم الله أكبر الله أكبر الله أكبر، أقسمت بالله أيها الرؤوس الأربعة والملوك السبعة الأرضية أنتم وخدامكم وأعوانكم وأتباعكم وأشياعكم، أقسمت عليم بالتوراة والإنجيل والزبور والفرقان والعشر كلمات والعزائم والأقسام السريانية والأقسام العبرانية والأقسام الربانية وبالقرآن وما فيه من الأسماء والآيات والأحكام الفرقانية وبآهيا شراهيا أدوناي أصباؤت آل شداي، ﴿ فَلَا أُقْسِمُ بِمَوَاقِعِ النُّجُومِ وَإِنَّهُ لَقَسَمٌ لَّوْ تَعْلَمُونَ عَظِيمٌ ﴾ [الواقعة: ٧٥-٧٦]، إنه من سليمان وإنه بسم الله الرحمن الرحيم ﴿ أَلَّا تَعْلُوا عَلَيَّ وَأْتُونِي مُسْلِمِينَ ﴾ [النمل: ٣١]، مسرعين طائعين لرب العالمين، أجيبوا أيتها الأرواح والملائكة الكرام والجن والرؤساء العظام وعجلوا بالإجابة بحق الله الحي القيوم بديع السماوات والأرض مالك الملك ذي الجلال والإكرام، وأقسمت عليكم بحق سباسب سباسب سبوكة كطهطم سبوكة كطهطم تقلقلت تقلقلت تزعزعت تزعزعت تزلزلت تزلزلت مطلق مطلق مطاق مطاق، أين الرؤوس الأربعة أين الأجناد القوية أين القمارية أين السماوية أين الأرضية أين الهوائية أين النارية أين المائية أين الترابية أين السحابية أين الغمامية أين العلوية أين السفلية أين الصماصمة أين القماقمة أين الصقالبة أين الطماطمة أين بني غيلان أين الغلانية أين بني دمدم أين بني دردم أين بني كردم أين خميس أين غاصوب أين بني عاصوبة أين بني غصوة أين صاحب جبل الدخان أين جرمشة أين هرمشة أين جماريش أين قمرش أين قماريش أين قهرش أين قهاريش أين طارش أين قفارش أين فشاريش أين ماريش أين عيلهوش أين غملوش أين`
+      },
+      {
+        num: 77,
+        arNum: '٧٧',
+        sectionId: 'sec-call',
+        sectionTitle: 'نداء الملوك والخدام',
+        text: `غيريوش أين صعاش أين كريوش أين الراكب على الفيل أين المتهمم بالثعبان أين الطيارين بين السماء والأرض أين زمزم أين العادون، أجيبوا واسمعوا وعجلوا واحضروا إليّ الخديم بما أمرتكم به بحق الرؤوس الأربعة عليكم أجيبوا أيها الخدام بل الخديم المتوكل بالسمع والطاعة، أنتم وجميع الصقالية والطماطية الكبار وانفذوا وافعلوا واطردوا كل شيطان مارد بما أمرتكم به ولا تكونوا كالذين قالوا سمعنا وهم لا يسمعون فاستمعوا لما يوحى إليكم بالله أقسم عليكم وبجلالة وبحق اللوح والقلم وبحق جميع الأنبياء والمرسلين وما أنزل عليكم من العلم والحكم أن تأتوا لأسماء الله طائعين ﴿ وَبِالْحَقِّ أَنزَلْنَاهُ وَبِالْحَقِّ نَزَلَ ﴾ [الإسراء: ١٠٥]، ولا تتأخروا عنها، أولكم وآخركم يحضروا الساعة ولا يعصي بعضكم بعضاً الحاضر منكم يعلّم الغائب ولا عدوان إلا على الظالمين الوحا الوحا العجل العجل الساعة الساعة ﴿ أَيْنَ مَا تَكُونُوا يَأْتِ بِكُمُ اللَّهُ جَمِيعًا إِنَّ اللَّهَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ ﴾ [البقرة: ١٤٨]، أين عليوش أين كيلوش أين عربوش بحق الرؤوس الأربعة وبحق صماصم صماصم هدام هدام قماقم قماقم قمقوم قمقوم ضمدعوع ضمدعوع سموع سموع شموع شموع سلوع سلوع سروع سروع شلوخ شلوخ شريخ شريخ شرخ شرخ ﴿ إِنَّ الْعَهْدَ كَانَ مَسْئُولًا ﴾ [الإسراء: ٣٤]، ﴿ وَأَوْفُوا بِعَهْدِ اللَّهِ إِذَا عَاهَدتُّمْ وَلَا تَنقُضُوا الْأَيْمَانَ بَعْدَ تَوْكِيدِهَا وَقَدْ جَعَلْتُمُ اللَّهَ عَلَيْكُمْ كَفِيلًا ﴾ [النحل: ٩١] أقسمت عليكم بالله الذي لا إله إلا هو رب العرش استوى وعلى الملك احتوى وعلى عباده تجلى وله الأسماء الحسنى والصفات العليا والآية الكبرى العزيز الأعلى المحجوب فلا يرى الذي له اسم لا ينسى ونور لا يطفىء وعرش لا يزول وملك لا يحول ولا يزول وكرسي لا يتحرك، الذي ﴿ تَجَلَّىٰ رَبُّهُ لِلْجَبَلِ جَعَلَهُ دَكًّا وَخَرَّ مُوسَىٰ صَعِقًا ﴾ [الأعراف: ١٤٣] أجب يا درديائيل الملك الذي له ألف رأس في كل رأس ألف وجه في كل وجه ألف لسان لكل لسان ألف لغة يسبح الله تعالى بلغات مختلفة لا يشبه بعضها بعض بالروحانية والعبرانية، أجب يا طهكفيائيل الملك الكريم الرئيس الجليل صاحب الفلك الرابع والمقام السابع الذي لله ساجد ولكلامه سامع، أجب يا مازر الذي عمامته مكللة بالدر والياقوت، بحق الواحد القهار الصمد الذي خلق الخلق وأحصاهم عدداً، أجب يا كمطم صاحب القلم الذهب والمحبرة الفضة الذي تخاف منه جميع أجناده بحق الله الحي القيوم الذي لم يلد ولم يولد ولم يكن له كفواً أحد، لا مثال لوصفه،`
+      },
+      {
+        num: 78,
+        arNum: '٧٨',
+        sectionId: '',
+        sectionTitle: '',
+        text: `أجب يا قسورة الذي إذا مشى أو نطق تزعزعت منه الكراسي والأركان والأكام وتخضع له جميع الأكاسرة وجميع قوّاده بحق ﴿ اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ ﴾ [البقرة: ٢٥٥]، وبحق القاهر فوق عباده وهو الحكيم الخبير، أجب يا طيكل الذي يخرق كلامه جميع العوارض والحجب ولا يُرد له كلام وينفذ في جميع الأعمال، أجب يا ميططرون صاحب السوط الذي يسبح الرعد بحمده والملائكة من خيفته، أجب يا شدخيائيل الذي يحكم على العلوية والسفلية، أجيبوا بارك الله فيكم وبحق هذه الأسماء أقسمت عليكم بجلال الله تعالى وعظمته أن تأمروا الخديم بالخدمة ومكنوه بقوتكم وأعينوه بأجنادكم وأولادكم وأعوانكم وأتباعكم وأشياعكم وخدامكم وأزعجوهم لحاجتي إزعاجاً حثيثاً حتى ينفذوا جميع ما أمرهم به وأوكلهم عليه ولا يؤذوني في يقظتي ولا في منامي ولا يؤذي أحداً من أهلي ولا من أولادي ولا يضروني في مالي ولا في عيالي ولا يفارقوني في ليل ولا في نهار ويكونوا لي حرزاً وحصناً منيعاً حتى لا يصل إليّ شيء من الجن ولا من الإنس ويحفظوني من كل شيطان رجيم بقدرة رب العالمين بحق منامكم وأجنادكم وأولادكم وبحق عهودكم وأيمانكم وبحق الله تعالى عليكم ﴿ وَأَوْفُوا بِعَهْدِ اللَّهِ إِذَا عَاهَدتُّمْ وَلَا تَنقُضُوا الْأَيْمَانَ بَعْدَ تَوْكِيدِهَا وَقَدْ جَعَلْتُمُ اللَّهَ عَلَيْكُمْ كَفِيلًا إِنَّ اللَّهَ يَعْلَمُ مَا تَفْعَلُونَ ﴾ [النحل: ٩١]، أجيبوا وأكرموني بحق السباسب السبعة أكرموني بحق سباسب سباسب وحكم قاض وسيف غالب فكوا الرموز وخوضوا السباسب واقطعوا السلاسل واخرقوا الحجب وبلغوا المقاصد أجب يا جبطانة الخديم ويا مدحرج الطويل ويا خندش الأمير ويا نيكل الوزير، أجيبوا بحق الله يا معاشر الحجّاب والعفاريت والأعوان افعلوا وعجلوا - بكذا وكذا - الريح بكم تقذف والهواء بكم يعصف والأرض بكم تتزلزل وترجف والسماء بكم تهتف والبحار بكم تغدق وأسماء الله محيطة بكم ليس لكم منها راحة ولا منجا ولا ملجأ ولا ملتجا، لا سماء تظلكم ولا أرض تقلكم ولا ملائكة ربي تجيركم من العذاب الواقع بكم حتى تحضروا وتجيبوا وتسمعوا كلامي وتحضروا مجلسي هذا وافعلوا ما أمرتكم به يا معاشر العفاريت والشياطين واضربوا كراسكم`
+      },
+      {
+        num: 79,
+        arNum: '٧٩',
+        sectionId: '',
+        sectionTitle: '',
+        text: `وانجزوا هذا الأمر وأصلحوا أعمالكم وأخبروني بهذا الأمر الذي أريده منكم.
+أقسمت عليكم بالرب الذي خلقكم إن كنتم إياه تعبدون أنفذوا أمري وافعلوا ما أريده منكم وأسرعوا وعجلوا بخيولكم ورجالكم وشيوخكم وشبابكم وأعوانكم وخدامكم ونسائكم إن كنتم في السماء فأنزلوا وإن كنتم في الأرض فاخرجوا بحق لا إله إلا الله محمد رسول الله ﷺ وبحق برج مرج برهحالجا محالجا ريح دبريخ دبريخ ويستورج ويستورج هجز تجز لا تأكلوا ولا تشربوا حتى تقضوا حاجتي بحق هيجا هيجا، افعلوا ما أمرتكم به في أسرع وقت وأبلغ ساعة بحق الرؤوس الأربعة وبحق ما أقسمت به عليكم وبحق السر المكنون المخزون الذي هو بين الكاف والنون، إنما أمره إذا أراد شيئاً أن يقول له كن فيكون، فكوا الرموز وخوضوا السباسب واقطعوا السلاسل واخرقوا الحجب والغوا المقاصد وشقوا الهواء وافتحوا الجوى بحق مقامكم وأجنادكم وأولادكم وبحق عهودكم وإيمانكم وبحق سباسب وحكم قاض وسيف غالب فإن أبطأتم عني وتوانيتُم وتخلفتم وتخليتم عني فقد استهزأتم بحقهم وأنا بريء منكم وأستخلف لقضاء حاجتي قوماً غيركم وأنتم تعلمون ما يحل بكم من العذاب وتزجركم الملائكة الكرام جبرائيل وميكائيل وإسرافيل وعزرائيل ويقتفون آثاركم بمحاريق من النار والعذاب الأليم على من عصى وتمرد منكم وأرسلت عليكم ناراً من السماء تقطع منكم الأمعاء وتترككم صرعى ملقون فهذا كلام الله تعالى العلي الأعلى لهبت النار على جميع الجان والشياطين فالحاملات وقرأ وأحرقتكم بصاعقة مثل صاعقة عاد وثمود التي ﴿ مَا تَذَرُ مِن شَيْءٍ أَتَتْ عَلَيْهِ إِلَّا جَعَلَتْهُ كَالرَّمِيمِ ﴾ [الذاريات: ٤٢] ﴿ نَارًا أَحَاطَ بِهِمْ سُرَادِقُهَا وَإِن يَسْتَغِيثُوا يُغَاثُوا بِمَاءٍ كَالْمُهْلِ يَشْوِي الْوُجُوهَ بِئْسَ الشَّرَابُ وَسَاءَتْ مُرْتَفَقًا ﴾ [الكهف: ٢٩] ﴿ وَإِنَّ جَهَنَّمَ لَمُحِيطَةٌ بِالْكَافِرِينَ ﴾ [التوبة: ٤٩]، ﴿ فَأُولَٰئِكَ الَّذِينَ خَسِرُوا أَنفُسَهُمْ فِي جَهَنَّمَ خَالِدُونَ تَلْفَحُ وُجُوهَهُمُ النَّارُ وَهُمْ فِيهَا كَالِحُونَ ﴾ [المؤمنون: ١٠٣-١٠٤] ﴿ يَوْمَ يَغْشَاهُمُ الْعَذَابُ مِن فَوْقِهِمْ وَمِن تَحْتِ أَرْجُلِهِمْ وَيَقُولُ ذُوقُوا مَا كُنتُمْ تَعْمَلُونَ ﴾ [العنكبوت: ٥٥] ﴿ نَارُ اللَّهِ الْمُوقَدَةُ الَّتِي تَطَّلِعُ عَلَى الْأَفْئِدَةِ إِنَّهَا عَلَيْهِم مُّؤْصَدَةٌ فِي عَمَدٍ مُّمَدَّدَةٍ ﴾ [الهمزة: ٦-٩] خشنسطرح خشنسطرح خشنسطرح أجب يا قاتل اقتل من عصى وتمرد على أسماء الله تعالى من الطغاة المتكبرين من جنود إبليس أجمعين سرابيع سرابيع سرابيع طرام طرام طرام فوار فوار فوار خل خل خل ماخلِ ماخلِ خللِ خللِ خللِ ازجر يا`
+      },
+      {
+        num: 80,
+        arNum: '٨٠',
+        sectionId: '',
+        sectionTitle: '',
+        text: `مازر وأمر قومك يا قسورة ووكل واحضر بهم يا طيكل وعجل يا شرطيال واخدم يا كمطم برازر ازازر أجيبوا بارك الله فيكم وعليكم ومن أطاعني منكم وأطاع الله ورسوله وخشي أليم عذابه أسرعوا وامرضوا وارمدوا واحرقوا واسقموا واطردوا كل شيطان مارد وجبار عنيد وبيّنوا إليّ كل خفية وأبطلوا لي كل حركة وطلسم وعقد كل سحر ولا تزهدوني واسلكوا المقام المعلوم وكونوا لي في المنام معلمين واشرحوا واظهروا كل كنز وجنية وبينوا لي كل مطلب وكونوا لي في المنام معلنين وفي يقظتي طائعين واكشفوا لي كل شيء أسميه لكم كشفاً بيناً حتى تفهمه من دون إشكال، ﴿ وَاللَّهُ يُخْرِجُ مَا كُنتُمْ تَكْتُمُونَ ﴾ [البقرة: ٧٢].
+وأحضروا لي أصحاب كل يوم وليلة مهما دعوتكم بأمر أو سؤال وكونوا لحاجتي أي حاجة قدمتكم فيها قاضين وكل عدو سلطتكم عليه منتقمين وأمروا الخديم أن لا يفارقني رمشة عين مهما دعوته ويفعل مرادي إن دعوته لأمرٍ أو سؤال والاختفاء من الأبصار ويفعل جميع ما أمره به وعلى ما أوكله عليه مما ذكرته ومما لم نذكره بحق آدم آدم أردم أردم أردام أردام سام سام سباسب سباسب وحكم قاض وسيف غالب، وأطيعوا وأظهروا لي برهان الإجابة بحق سدم سدم هدام هدام هزام هزام وبحق السباسب والغياهب حيثما سألتكم وجدتكم بحقّ النُّور والنِّيران وبحقّ كفة الميزان وبحق الحجر الأسود والبرهان وبحق العهود والإيمان وبالله الواحد المنان وبحق صفصف صفصف صفاصف صفاصف صاف صاف دردم دردم أين شردم أين كردم أين دمدم أين الدمادمة أين الطماطمة أين بني مرة أين العادون أين الأعوان أين الرؤوس الأربعة أين أصحاب الشهيق والنهيق الزعيق والحريق أين مرجان أين جزدان وكلوا الخديم وأمروا الخدام أن يتوكلوا بجميع ما تأمرهم به وتوكلهم عليه وينفذوا أمري ويقضوا حاجتي وحوائجي بإذن الله تعالى بحق ما تكلمت به وتلوته عليكم من أسماء الله تعالى العظام وبحق الرؤوس الأربعة الله عونكم يا مازر وكمطم وقسوره وطيكل بحق السباسب السبعة سباسب سباسب وحكم قاض وسيف غالب أن تسرعوا لقضاء حاجتي الوحا الوحا العجل العجل الساعة الساعة، ﴿ إِن كَانَتْ إِلَّا صَيْحَةً وَاحِدَةً فَإِذَا هُمْ جَمِيعٌ لَّدَيْنَا مُحْضَرُونَ ﴾ [يس: ٥٣]، ﴿ فَلَا أُقْسِمُ بِمَوَاقِعِ النُّجُومِ وَإِنَّهُ لَقَسَمٌ لَّوْ تَعْلَمُونَ عَظِيمٌ إِنَّهُ لَقُرْآنٌ كَرِيمٌ فِي كِتَابٍ مَّكْنُونٍ لَّا يَمَسُّهُ إِلَّا الْمُطَهَّرُونَ تَنزِيلٌ مِّن رَّبِّ الْعَالَمِينَ ﴾ [الواقعة: ٧٥-٨٠]، ﴿ إِنَّهُ`
+      },
+      {
+        num: 81,
+        arNum: '٨١',
+        sectionId: 'sec-end',
+        sectionTitle: 'ختام الدعوة',
+        text: `مِن سُلَيْمَانَ وَإِنَّهُ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ أَلَّا تَعْلُوا عَلَيَّ وَأْتُونِي مُسْلِمِينَ ﴾ [النمل: ٣٠-٣١]، مسرعين طائعين لله رب العالمين، وصلى الله على سيدنا محمد وعلى آله وسلم؛ تمت وكملت الدعوة المباركة.`
+      }
+    ];
+
+    const TOC_ITEMS = [
+      { id: 'sec-intro', title: 'المقدمة', page: 75 },
+      { id: 'page-75', title: 'بداية الدعوة', page: 75 },
+      { id: 'page-76', title: 'الرؤوس الأربعة والأقسام', page: 76 },
+      { id: 'page-77', title: 'نداء الملوك والخدام', page: 77 },
+      { id: 'page-81', title: 'ختام الدعوة', page: 81 }
+    ];
+
+    // =========================================================================
+    // 2. App State
+    // =========================================================================
+    let viewMode = 'scroll'; // 'scroll' | 'page'
+    let currentPageIndex = 0;
+    let fontSize = 24;
+    let searchQuery = '';
+    let searchMatches = [];
+    let currentMatchIdx = -1;
+
+    // DOM Elements
+    const readerContainer = document.getElementById('reader-container');
+    const pagePillsEl = document.getElementById('page-pills');
+    const pagerControls = document.getElementById('pager-controls');
+    const pagerIndicator = document.getElementById('pager-indicator');
+    const prevPageBtn = document.getElementById('prev-page-btn');
+    const nextPageBtn = document.getElementById('next-page-btn');
+    const modeScrollBtn = document.getElementById('mode-scroll-btn');
+    const modePageBtn = document.getElementById('mode-page-btn');
+    const progressBar = document.getElementById('progress-bar');
+    const fontSizeLabel = document.getElementById('font-size-label');
+    const toastEl = document.getElementById('toast');
+    const searchInput = document.getElementById('search-input');
+    const searchNav = document.getElementById('search-nav');
+    const searchCount = document.getElementById('search-count');
+    const tocSidebar = document.getElementById('toc-sidebar');
+    const tocOverlay = document.getElementById('toc-overlay');
+    const tocLinks = document.getElementById('toc-links');
+
+    // =========================================================================
+    // 3. Formatting Helpers (Quranic Verses + Search Highlight)
+    // =========================================================================
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function formatArabicText(rawText, query = '') {
+      let html = escapeHtml(rawText);
+
+      // Highlight Quranic verses inside ﴿ ... ﴾ (handles cross-page verses cleanly)
+      html = html.replace(/﴿([^﴾]+)﴾/g, '<span class="quran-verse">﴿$1﴾</span>');
+      html = html.replace(/﴿([^﴾]+)$/g, '<span class="quran-verse">﴿$1</span>');
+      html = html.replace(/^([^﴿]+)﴾/g, '<span class="quran-verse">$1﴾</span>');
+
+      // Style verse references [السورة: رقم]
+      html = html.replace(/\[([^\]]+)\]/g, '<span class="verse-ref">[$1]</span>');
+
+      // Preserve intentional paragraph breaks
+      html = html.replace(/\n/g, '</p><p class="mt-5">');
+
+      // Apply live search highlighting outside HTML tags
+      if (query.trim().length > 0) {
+        const regex = new RegExp(`(${escapeRegExp(query.trim())})`, 'gi');
+        html = html.replace(/(<[^>]+>)|([^<]+)/g, (match, tag, text) => {
+          if (tag) return tag;
+          return text.replace(regex, '<mark class="search-hit">$1</mark>');
+        });
+      }
+
+      return `<p>${html}</p>`;
+    }
+
+    // =========================================================================
+    // 4. Render Functions
+    // =========================================================================
+    function renderPagePills() {
+      const existing = pagePillsEl.querySelectorAll('button');
+      existing.forEach(b => b.remove());
+
+      PAGES_DATA.forEach((p, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `pill-btn px-2.5 py-0.5 rounded-full text-xs font-medium shrink-0 ${
+          idx === currentPageIndex ? 'active' : ''
+        }`;
+        btn.textContent = p.arNum;
+        btn.title = `الانتقال إلى صفحة ${p.arNum}`;
+        btn.addEventListener('click', () => goToPage(idx));
+        pagePillsEl.appendChild(btn);
+      });
+    }
+
+    function renderPages() {
+      readerContainer.innerHTML = '';
+
+      const listToRender =
+        viewMode === 'page' ? [PAGES_DATA[currentPageIndex]] : PAGES_DATA;
+
+      listToRender.forEach((page) => {
+        const card = document.createElement('article');
+        card.id = `page-${page.num}`;
+        card.className = 'surface-card rounded-2xl p-6 sm:p-10 md:p-12 transition-all';
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between border-b border-[var(--border-color)] pb-3 mb-6">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center justify-center px-3 py-0.5 rounded-full text-xs font-bold"
+                style="background: var(--accent-gold-soft); color: var(--accent-gold);">
+                صفحة ${page.arNum}
+              </span>
+              ${
+                page.sectionTitle
+                  ? `<span class="text-xs text-[var(--text-secondary)] font-medium">&bull; ${page.sectionTitle}</span>`
+                  : ''
+              }
+            </div>
+            <button data-copy-page="${page.num}" title="نسخ هذه الصفحة"
+              class="copy-page-btn flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-lg border border-[var(--border-color)] hover:border-[var(--accent-gold)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              نسخ
+            </button>
+          </div>
+
+          <div class="reading-content font-amiri text-[var(--text-primary)]">
+            ${formatArabicText(page.text, searchQuery)}
+          </div>
+        `;
+
+        readerContainer.appendChild(card);
+      });
+
+      // Bind copy buttons for individual pages
+      readerContainer.querySelectorAll('.copy-page-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pNum = parseInt(btn.getAttribute('data-copy-page'), 10);
+          const pageObj = PAGES_DATA.find(p => p.num === pNum);
+          if (pageObj) {
+            copyToClipboard(`صفحة ${pageObj.arNum}\n\n${pageObj.text}`, `تم نسخ صفحة ${pageObj.arNum}`);
+          }
+        });
+      });
+
+      // Toggle pager visibility
+      if (viewMode === 'page') {
+        pagerControls.classList.remove('hidden');
+        pagerControls.classList.add('flex');
+        pagerIndicator.textContent = `صفحة ${PAGES_DATA[currentPageIndex].arNum} من ٨١`;
+        prevPageBtn.disabled = currentPageIndex === 0;
+        nextPageBtn.disabled = currentPageIndex === PAGES_DATA.length - 1;
+      } else {
+        pagerControls.classList.add('hidden');
+        pagerControls.classList.remove('flex');
+      }
+
+      updateSearchMatches();
+      renderPagePills();
+      updateProgress();
+    }
+
+    function renderToc() {
+      tocLinks.innerHTML = '';
+      TOC_ITEMS.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full text-right px-3 py-2.5 rounded-xl hover:bg-[var(--accent-gold-soft)] transition-colors flex items-center justify-between text-sm font-medium';
+        btn.innerHTML = `
+          <span>${item.title}</span>
+          <span class="text-xs text-[var(--text-secondary)]">ص ${PAGES_DATA.find(p => p.num === item.page)?.arNum || item.page}</span>
+        `;
+        btn.addEventListener('click', () => {
+          closeToc();
+          if (item.id === 'sec-intro') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+          const targetIdx = PAGES_DATA.findIndex(p => p.num === item.page);
+          if (targetIdx !== -1) goToPage(targetIdx);
+        });
+        tocLinks.appendChild(btn);
+      });
+    }
+
+    // =========================================================================
+    // 5. Navigation & Reading Progress
+    // =========================================================================
+    function goToPage(idx) {
+      currentPageIndex = Math.max(0, Math.min(PAGES_DATA.length - 1, idx));
+      if (viewMode === 'page') {
+        renderPages();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        renderPagePills();
+        const el = document.getElementById(`page-${PAGES_DATA[currentPageIndex].num}`);
+        if (el) {
+          const offset = el.getBoundingClientRect().top + window.scrollY - 110;
+          window.scrollTo({ top: offset, behavior: 'smooth' });
+        }
+      }
+    }
+
+    function updateProgress() {
+      if (viewMode === 'page') {
+        const pct = ((currentPageIndex + 1) / PAGES_DATA.length) * 100;
+        progressBar.style.width = `${pct}%`;
+      } else {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 100;
+        progressBar.style.width = `${pct}%`;
+      }
+    }
+
+    // =========================================================================
+    // 6. Search Logic
+    // =========================================================================
+    function updateSearchMatches() {
+      searchMatches = Array.from(readerContainer.querySelectorAll('mark.search-hit'));
+      if (searchQuery.trim() === '') {
+        searchNav.classList.add('hidden');
+        searchNav.classList.remove('flex');
+        currentMatchIdx = -1;
+        return;
+      }
+
+      searchNav.classList.remove('hidden');
+      searchNav.classList.add('flex');
+
+      if (searchMatches.length === 0) {
+        searchCount.textContent = '0/0';
+        currentMatchIdx = -1;
+      } else {
+        currentMatchIdx = 0;
+        focusMatch(0);
+      }
+    }
+
+    function focusMatch(idx) {
+      searchMatches.forEach(m => m.classList.remove('active-hit'));
+      if (searchMatches.length === 0) return;
+      currentMatchIdx = (idx + searchMatches.length) % searchMatches.length;
+      const el = searchMatches[currentMatchIdx];
+      el.classList.add('active-hit');
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      searchCount.textContent = `${currentMatchIdx + 1}/${searchMatches.length}`;
+    }
+
+    // =========================================================================
+    // 7. Clipboard (iFrame-safe) & Toast
+    // =========================================================================
+    let toastTimer;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('opacity-0', 'translate-y-3');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+        toastEl.classList.add('opacity-0', 'translate-y-3');
+      }, 2200);
+    }
+
+    function copyToClipboard(text, message = 'تم النسخ بنجاح') {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (e) {
+        showToast('تعذّر النسخ');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // 8. Sidebar Controls
+    // =========================================================================
+    function openToc() {
+      tocOverlay.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        tocOverlay.classList.remove('opacity-0');
+        tocSidebar.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeToc() {
+      tocOverlay.classList.add('opacity-0');
+      tocSidebar.classList.add('translate-x-full');
+      setTimeout(() => tocOverlay.classList.add('hidden'), 300);
+    }
+
+    // =========================================================================
+    // 9. Event Listeners
+    // =========================================================================
+    document.getElementById('toc-toggle-btn').addEventListener('click', openToc);
+    document.getElementById('toc-close-btn').addEventListener('click', closeToc);
+    tocOverlay.addEventListener('click', closeToc);
+
+    // View Mode Toggle
+    modeScrollBtn.addEventListener('click', () => {
+      if (viewMode === 'scroll') return;
+      viewMode = 'scroll';
+      modeScrollBtn.style.background = 'var(--accent-gold)';
+      modeScrollBtn.style.color = '#fff';
+      modePageBtn.style.background = 'transparent';
+      modePageBtn.style.color = 'var(--text-primary)';
+      renderPages();
+    });
+
+    modePageBtn.addEventListener('click', () => {
+      if (viewMode === 'page') return;
+      viewMode = 'page';
+      modePageBtn.style.background = 'var(--accent-gold)';
+      modePageBtn.style.color = '#fff';
+      modeScrollBtn.style.background = 'transparent';
+      modeScrollBtn.style.color = 'var(--text-primary)';
+      renderPages();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Initialize active mode button styling
+    modeScrollBtn.style.background = 'var(--accent-gold)';
+    modeScrollBtn.style.color = '#fff';
+
+    // Pager Buttons
+    prevPageBtn.addEventListener('click', () => goToPage(currentPageIndex - 1));
+    nextPageBtn.addEventListener('click', () => goToPage(currentPageIndex + 1));
+
+    // Keyboard Arrows in Page Mode
+    document.addEventListener('keydown', (e) => {
+      if (viewMode !== 'page' || document.activeElement === searchInput) return;
+      if (e.key === 'ArrowLeft') goToPage(currentPageIndex + 1);
+      if (e.key === 'ArrowRight') goToPage(currentPageIndex - 1);
+    });
+
+    // Font Size Controls
+    document.getElementById('font-inc-btn').addEventListener('click', () => {
+      fontSize = Math.min(40, fontSize + 2);
+      document.documentElement.style.setProperty('--reading-size', `${fontSize}px`);
+      fontSizeLabel.textContent = fontSize;
+    });
+
+    document.getElementById('font-dec-btn').addEventListener('click', () => {
+      fontSize = Math.max(16, fontSize - 2);
+      document.documentElement.style.setProperty('--reading-size', `${fontSize}px`);
+      fontSizeLabel.textContent = fontSize;
+    });
+
+    // Line Height Slider
+    const lhSlider = document.getElementById('lh-slider');
+    const lhLabel = document.getElementById('lh-label');
+    lhSlider.addEventListener('input', () => {
+      document.documentElement.style.setProperty('--reading-lh', lhSlider.value);
+      lhLabel.textContent = lhSlider.value;
+    });
+
+    // Theme Switcher
+    document.querySelectorAll('.theme-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const theme = btn.getAttribute('data-set-theme');
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('ring-2', 'ring-[var(--accent-gold)]'));
+        btn.classList.add('ring-2', 'ring-[var(--accent-gold)]');
+      });
+    });
+    // Mark default theme active
+    document.querySelector('.theme-btn[data-set-theme="sepia"]').classList.add('ring-2', 'ring-[var(--accent-gold)]');
+
+    // Copy Full Text
+    document.getElementById('copy-all-btn').addEventListener('click', () => {
+      const fullText = [
+        'دعوة السباسب الكبرى (باب العزائم والأقسام)',
+        'وهي دعوة عظيمة يخضع لها جميع الملوك والأرواح العلوية والسفلية وكل عفريت ومارد وشيطان وجني فاعرف قدرها تصنع بها العجائب وهي هذه:',
+        ...PAGES_DATA.map(p => `\n--- صفحة ${p.arNum} ---\n${p.text}`)
+      ].join('\n');
+      copyToClipboard(fullText, 'تم نسخ النص الكامل (الصفحات ٧٥–٨١)');
+    });
+
+    // Live Search
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      renderPages();
+    });
+    document.getElementById('search-next').addEventListener('click', () => focusMatch(currentMatchIdx + 1));
+    document.getElementById('search-prev').addEventListener('click', () => focusMatch(currentMatchIdx - 1));
+
+    // Scroll Progress
+    window.addEventListener('scroll', updateProgress, { passive: true });
+
+    // Initial Render
+    renderToc();
+    renderPages();
+  </script>
+</body>
+</html>
